@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>산림재난 디지털 트윈 시연 — Climate Threshold Lab</title>
+<meta name="description" content="2023년 7월 괴산 집중호우를 3차원 지형과 집 위에 다시 그린 공개 시연입니다.">
+<style>
+body{margin:0;background:#1d2733}
+#wrap{position:fixed;left:0;right:0;bottom:0;top:var(--hdr,92px)}
+#c{display:block;width:100%;height:100%;touch-action:none}
+.r3{position:absolute;z-index:5;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55);pointer-events:none}
+#tl{left:22px;top:16px}#tl .k{font-size:13px;opacity:.85}#tl .t{font-size:24px;font-weight:700;margin-top:2px}
+#dt{left:22px;top:78px;font-size:34px;font-weight:700}#dt small{font-size:15px;font-weight:400;opacity:.85;margin-left:8px}
+.pn{background:rgba(15,25,40,.66);border-radius:8px;padding:12px 14px;text-shadow:none}
+#rk{right:16px;top:16px;width:290px}#rk h3{margin:0 0 6px;font-size:13px;font-weight:600;opacity:.9}
+#rk .r{display:flex;align-items:center;font-size:15px;margin:5px 0}#rk .n{width:24px;height:24px;border-radius:5px;background:#C0392B;display:flex;align-items:center;justify-content:center;font-weight:700;margin-right:8px;font-size:13px}#rk .v{margin-left:auto;font-variant-numeric:tabular-nums}
+#sl{right:16px;top:236px;width:290px;display:none}#sl h3{margin:0 0 6px;font-size:13px;font-weight:600}#sl .r{font-size:14px;margin:3px 0;display:flex}#sl .r b{margin-left:auto;font-weight:600}#sl .m{font-size:12px;opacity:.75;margin-top:6px;line-height:1.5}
+#lg{left:16px;bottom:78px;font-size:13px;line-height:1.75}#lg i{display:inline-block;width:13px;height:13px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+#ft{right:16px;bottom:82px;font-size:12px;opacity:.85;text-align:right;line-height:1.55}
+#bar{position:absolute;left:0;right:0;bottom:0;background:rgba(15,25,40,.85);display:flex;gap:6px;align-items:center;padding:10px 14px;overflow-x:auto}
+#bar button{background:#2b3a4d;color:#fff;border:1px solid #3d5068;border-radius:6px;padding:7px 10px;font-size:13px;cursor:pointer;white-space:nowrap}
+#bar button.on{background:#C0392B;border-color:#C0392B}#bar .sp{flex:1}#bar a{color:#cfe0f0;font-size:13px;white-space:nowrap}
+#msg{left:50%;top:45%;transform:translate(-50%,-50%);font-size:16px}
+@media (max-width:760px){#rk,#sl,#lg,#ft,#zh{display:none!important}#tl .t{font-size:18px}#dt{font-size:24px;top:62px}}
+
+body{font-family:system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif}
+#hdr{position:fixed;left:0;right:0;top:0;z-index:20}
+.dh{display:flex;align-items:center;gap:12px;background:#0f1b2a;color:#fff;padding:12px 16px;font-size:14px}
+.dh a{color:#fff;text-decoration:none}.dl{font-weight:700}.dt{opacity:.75;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dc{background:#C0392B;border-radius:6px;padding:6px 12px;font-weight:600;white-space:nowrap}
+#bar{flex-wrap:nowrap}#days{display:flex;gap:6px;flex-wrap:nowrap}
+#note{left:16px;right:16px;bottom:70px;font-size:12px;opacity:.85;line-height:1.5}
+@media (min-width:761px){#note{display:none}}
+@media (max-width:760px){.dt{display:none}#bar #back{display:none}}
+</style></head><body class="loading">
+<div id="hdr"></div>
+<div id="wrap"><canvas id="c"></canvas>
+<div class="r3" id="tl"><div class="k">과거 자료를 이용한 재현 · 3D</div><div class="t" id="ttl"></div></div>
+<div class="r3" id="dt"></div>
+<div class="r3 pn" id="rk"><h3>그날까지 내린 비로 본 점검 순서</h3><div id="rkl"></div></div>
+<div class="r3 pn" id="sl"><h3>실제 산사태 기록</h3><div id="sll"></div><div class="m" id="slm"></div></div>
+<div class="r3 pn" id="lg"><div>누적 강우(레이더) <i style="background:#3fa34d;margin-left:6px"></i>100 mm 미만 <i style="background:#f2c230;margin-left:6px"></i>100–200 <i style="background:#e8792b;margin-left:6px"></i>200–350 <i style="background:#c62f2f;margin-left:6px"></i>350 이상</div><div><i style="background:#fff1c4"></i>빛기둥: 산 가까운 집이 있는 칸의 주거 건물 (확대하면 표시) · <i style="background:#2BB3A3;margin-left:4px"></i>산악기상 관측소 (누적 강수)</div></div>
+<div class="r3" id="ft">구름·빗줄기: 그날 레이더 강우 · 칸: 산 가까운 집이 있는 500 m 칸<br>지형 90 m · 건물: 국토부 GIS건물통합정보<br>과거 자료 재현이며 예보가 아님 · 특허 출원 중</div>
+<div class="r3" id="msg">불러오는 중…</div>
+<div class="r3" id="note">과거 자료 재현이며 예보가 아님 · 두 손가락으로 확대하면 집이 보입니다</div>
+<div class="r3 pn" id="zh" style="left:50%;transform:translateX(-50%);bottom:74px;font-size:13px">마우스 휠(두 손가락)로 확대하면 집이 보입니다</div>
+<div id="bar"><button id="play">▶ 재생</button><span id="days"></span><span class="sp"></span><a id="back" href="/">← 연구소 홈페이지</a></div>
+</div>
+<script>
+/* 공개 시연판: 로그인·데이터베이스 없음 */
+const SB = null;
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+async function gate() { return true; }
+function header() { return '<div class="dh"><a href="/" class="dl">Climate Threshold Lab</a><span class="dt">산림재난 디지털 트윈 · 공개 시연</span><a href="/#consult" class="dc">시연 신청</a></div>'; }
+</script>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from './vendor/three/OrbitControls.js';
+const Qs = new URLSearchParams(location.search), EVID = '202307', C = '43760', LIVE = false;
+document.getElementById('back').href = '/'; void (LIVE ? `sgg.html?c=${C}` : `sgg.html?c=${C}&view=replay&ev=${EVID}${Qs.get('d') ? '&d=' + Qs.get('d') : ''}`);
+if (!(await gate())) throw 0;
+document.getElementById('hdr').innerHTML = header({ src: LIVE ? '<span>오늘·3일 예보 · 3D</span>' : '<span>과거 재현 · 3D</span>' });
+document.body.className = '';
+document.documentElement.style.setProperty('--hdr', document.getElementById('hdr').offsetHeight + 'px');
+const msg = document.getElementById('msg');
+const J = u => fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.json(); }), Bn = u => fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.arrayBuffer(); });
+let E, S, M, dem, bb, QCC;
+try {
+  const geo = [J('data/meta.json'), Bn('data/dem.bin').then(b => new Int16Array(b)), Bn('data/bld.bin')];
+  if (LIVE) { let B; [B, M, dem, bb] = await Promise.all([J(`replay3d/${C}/base.json`), ...geo]);      // 전국: 사건과 무관한 기본 장면
+    E = { units: B.units, days: [] }; S = { name: B.name, cells: B.cells, lines: B.lines, st: [], slides: [], flow: false }; QCC = { v: [] }; }
+  else [E, S, M, dem, bb, QCC] = await Promise.all([J('data/event.json'), J('data/scene.json'), ...geo, J('data/qc.json')]);
+}
+catch (e) { msg.textContent = LIVE ? '이 시군은 3D 자료 준비 중입니다' : '이 시군은 3D 재현 자료가 없습니다'; throw e; }
+// 오늘·3일 예보: 지형·건물·칸은 그대로 쓰고, 강우만 실시간 읍면 자료(관측 + 기상청 예보)로 바꿈
+let BASE = null, LVNOTE = '';
+if (LIVE) {
+  const pad = n => String(n).padStart(2, '0'), ymd = k => { const x = new Date(); x.setHours(12); x.setDate(x.getDate() + k); return `${x.getFullYear()}-${pad(x.getMonth() + 1)}-${pad(x.getDate())}`; };
+  let rows = [];
+  if (SB) { const u = await SB.from('weather_unit').select('code,rn_d,pcp,ncst_tm,fcst_tm,obs_d,obs_tm').eq('sgg', C); if (u.error || !(u.data || []).length) { msg.textContent = '실시간 자료 준비 중'; throw 0; } rows = u.data; }
+  else if (Qs.get('mock')) rows = E.units.filter(u => u.sgg === C).map((u, i) => ({ code: u.code, obs_d: { [ymd(-2)]: 20 + i * 3, [ymd(-1)]: 40 + i * 9, [ymd(0)]: 30 + i * 6 }, obs_tm: ymd(0).replace(/-/g, '') + '0900', fcst_tm: ymd(0).replace(/-/g, '') + '0800', pcp: [0, 1, 2].flatMap(k => [12, 18].map(h => ({ t: `${ymd(k)}T${h}:00`, mm: (3 - k) * (8 + i * 2) }))) }));
+  else { msg.textContent = '시험 모드: 실시간 자료 없음'; throw 0; }
+  const by = Object.fromEntries(rows.map(r => [r.code, r])), OBS = rows.some(r => r.obs_d && Object.keys(r.obs_d).length), any = rows[0];
+  const obs = (r, dt) => !r ? 0 : OBS && r.obs_d ? (r.obs_d[dt] ?? 0) : r.rn_d && r.rn_d[dt] ? Object.values(r.rn_d[dt]).reduce((a, b) => a + b, 0) : 0;
+  const tmO = (rows.find(r => r.obs_tm) || {}).obs_tm || any.ncst_tm, lastObs = tmO ? `${tmO.slice(0, 4)}-${tmO.slice(4, 6)}-${tmO.slice(6, 8)}T${tmO.slice(8, 10)}:00` : ymd(0) + 'T00:00';
+  const fc = (r, dt) => (r && r.pcp || []).filter(x => x.t.startsWith(dt) && x.t > lastObs).reduce((a, x) => a + x.mm, 0);
+  const D = [0, 1, 2].map(ymd), past = [ymd(-2), ymd(-1)], n = E.units.length, U = E.units.map(u => by[u.code]), IXu = E.units.map((u, i) => u.sgg === C && U[i] ? i : -1).filter(i => i >= 0);
+  const day = D.map((dt, k) => U.map(r => r ? (k === 0 ? obs(r, dt) : 0) + fc(r, dt) : 0)), pb = U.map(r => r ? past.reduce((a, p) => a + obs(r, p), 0) : 0);
+  const mx = D.map((_, k) => U.map((r, i) => r ? Math.max(...past.map(p => obs(r, p)), ...day.slice(0, k + 1).map(a => a[i])) : null));
+  const cm = D.map((_, k) => U.map((r, i) => r ? pb[i] + day.slice(0, k + 1).reduce((a, d) => a + d[i], 0) : null));
+  const rank = D.map((_, k) => { const rk = Array(n).fill(null); IXu.filter(i => mx[k][i] > 0).sort((a, b) => mx[k][b] - mx[k][a] || cm[k][b] - cm[k][a] || E.units[a].code.localeCompare(E.units[b].code)).forEach((i, j) => rk[i] = j + 1); return rk; });
+  E = { ...E, event: '오늘·3일 예보', days: D, rank, rain_max: mx, slide_n: null };
+  S = { ...S, slides: [], st: [], slide_from_day: 99 };
+  QCC = { v: D.map((_, j) => S.cells.map(c => day[j][c[2]] || 0)) }; BASE = S.cells.map(c => pb[c[2]] || 0);
+  LVNOTE = `${tmO ? +tmO.slice(8, 10) + '시까지 관측' : ''}${any.fcst_tm ? ' · ' + +any.fcst_tm.slice(8, 10) + '시 발표 예보' : ''}`;
+  document.querySelector('#tl .k').textContent = '실시간 관측 · 기상청 예보 · 3D';
+  document.querySelector('#lg div').firstChild.textContent = '그제부터 누적 강우(관측+예보) ';
+  document.getElementById('ft').innerHTML = '칸 색: 읍면 강우 (그제·어제 관측 + 오늘 관측 + 예보) · 칸: 산 가까운 집이 있는 500 m 칸<br>지형 90 m · 건물: 국토부 GIS건물통합정보 · 참고 지표이며 공식 경보가 아님';
+  document.querySelector('#rk h3').textContent = '그날까지 내릴 비로 본 점검 순서';
+  const lgl = document.querySelectorAll('#lg > div'); if (lgl[2]) lgl[2].remove();
+}
+// 휴대폰: 그래픽 메모리를 넘지 않도록 지형 칸과 비주거 건물을 줄임 (큰 시군에서 화면이 안 뜨던 문제)
+const MOB = matchMedia('(pointer: coarse)').matches, DEMCAP = MOB ? 350000 : 1200000, BLDCAP = MOB ? 180000 : 600000;
+if (M.W * M.H > DEMCAP) { const k = Math.ceil(Math.sqrt(M.W * M.H / DEMCAP)), W2 = Math.floor(M.W / k), H2 = Math.floor(M.H / k), d2 = new Int16Array(W2 * H2);
+  for (let r = 0; r < H2; r++) for (let c = 0; c < W2; c++) d2[r * W2 + c] = dem[(r * k) * M.W + c * k];
+  dem = d2; M = { ...M, W: W2, H: H2, dx: M.dx * k }; }
+msg.style.display = 'none';
+const ND = E.days.length, EX = 1.6, W = M.W, H = M.H, dx = M.dx, X0 = -W * dx / 2, Y1 = H * dx / 2;
+const DOW = '일월화수목금토', mdw = s => { const d = new Date(s + 'T00:00:00'); return `${d.getMonth() + 1}월 ${d.getDate()}일(${DOW[d.getDay()]})`; };
+document.getElementById('ttl').textContent = `${E.event} · ${S.name}`;
+const zAt = (x, y) => { const c = Math.min(W - 1, Math.max(0, Math.floor((x - X0) / dx))), r = Math.min(H - 1, Math.max(0, Math.floor((Y1 - y) / dx))); return dem[r * W + c]; };
+// 장면
+document.getElementById('c').addEventListener('webglcontextlost', () => { msg.style.display = ''; msg.textContent = '3D 화면을 그리지 못했습니다 (기기 그래픽 메모리 부족). 다른 앱을 닫고 다시 열어 주세요.'; });
+addEventListener('error', e => { msg.style.display = ''; msg.textContent = '3D 화면 오류: ' + (e.message || ''); });
+const ren = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: !MOB });
+ren.setPixelRatio(Math.min(MOB ? 1.5 : 2, devicePixelRatio));
+const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(40, 1, 50, 500000);
+const fog = new THREE.Fog(0xb9c6d3, 50000, 180000); scene.fog = fog;
+scene.add(new THREE.HemisphereLight(0xdfe9f5, 0x3b4a3a, .9));
+const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(-30000, 40000, 20000); scene.add(sun);
+{ // 지형
+  const g = new THREE.BufferGeometry(), pos = new Float32Array(W * H * 3), col = new Float32Array(W * H * 3), idx = new Uint32Array((W - 1) * (H - 1) * 6);
+  const c0 = new THREE.Color(), lo = new THREE.Color(0x7d9c63), mid = new THREE.Color(0x4f7a45), hi = new THREE.Color(0x8b8a6c);
+  for (let r = 0; r < H; r++) for (let c = 0; c < W; c++) { const i = r * W + c, z = dem[i], t = (z - M.zmin) / (M.zmax - M.zmin + 1);
+    pos[i * 3] = X0 + (c + .5) * dx; pos[i * 3 + 1] = z * EX; pos[i * 3 + 2] = -(Y1 - (r + .5) * dx);
+    if (t < .35) c0.copy(lo).lerp(mid, t / .35); else c0.copy(mid).lerp(hi, (t - .35) / .65); col[i * 3] = c0.r; col[i * 3 + 1] = c0.g; col[i * 3 + 2] = c0.b; }
+  let k = 0; for (let r = 0; r < H - 1; r++) for (let c = 0; c < W - 1; c++) { const a = r * W + c; idx.set([a, a + W, a + 1, a + 1, a + W, a + W + 1], k); k += 6; }
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.setIndex(new THREE.BufferAttribute(idx, 1)); g.computeVertexNormals();
+  scene.add(new THREE.Mesh(g, new THREE.MeshLambertMaterial({ vertexColors: true })));
+  const base = new THREE.Mesh(new THREE.PlaneGeometry(800000, 800000), new THREE.MeshLambertMaterial({ color: 0x6f8a5c })); base.rotation.x = -Math.PI / 2; base.position.y = M.zmin * EX - 8; scene.add(base);
+}
+const beamMat = new THREE.MeshBasicMaterial({ color: 0xfff1c4, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, fog: false });
+{ // 건물 (실제 크기) + 산 가까운 집이 있는 칸 안의 주거 건물에 빛기둥
+  const n = M.nb, BU = M.bu || 2, bx = new Int16Array(bb, 0, n), by = new Int16Array(bb, n * 2, n), u8 = new Uint8Array(bb, n * 4), sd = u8.subarray(0, n), hh = u8.subarray(n, 2 * n), rs = u8.subarray(2 * n, 3 * n);
+  const ck = new Set(S.cells.map(([x, y]) => Math.floor(x / 500) + ':' + Math.floor(y / 500))), inC = (x, y) => { for (const [cx, cy] of near(x, y)) if (Math.abs(x - cx) <= 250 && Math.abs(y - cy) <= 250) return true; return false; };
+  const gr = new Map(); S.cells.forEach(c => { const k = Math.floor(c[0] / 1000) + ':' + Math.floor(c[1] / 1000); (gr.get(k) || gr.set(k, []).get(k)).push(c); });
+  const near = (x, y) => { const o = [], gx = Math.floor(x / 1000), gy = Math.floor(y / 1000); for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) { const v = gr.get((gx + a) + ':' + (gy + b)); if (v) o.push(...v); } return o; };
+  const box = new THREE.BoxGeometry(1, 1, 1); box.translate(0, .5, 0);
+  let nres = 0; for (let i = 0; i < n; i++) nres += rs[i];
+  const keep = n <= BLDCAP ? 1 : Math.max(1, Math.ceil((n - nres) / Math.max(1, BLDCAP - nres)));   // 주거 건물은 모두, 나머지는 성기게
+  let nk = 0; for (let i = 0; i < n; i++) if (rs[i] || i % keep === 0) nk++;
+  const im = new THREE.InstancedMesh(box, new THREE.MeshLambertMaterial({ color: 0xffffff }), nk);
+  const m = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(), p = new THREE.Vector3(), cE = new THREE.Color(0xfff6dc), cR = new THREE.Color(0xc9ced4), cO = new THREE.Color(0x7d858e), exi = [];
+  for (let i = 0, j = 0; i < n; i++) { if (!rs[i] && i % keep) continue; const x = bx[i] * BU, y = by[i] * BU, e = rs[i] && inC(x, y); p.set(x, zAt(x, y) * EX - 2, -y); s.set(sd[i], hh[i] * EX + 2, sd[i]); m.compose(p, q, s); im.setMatrixAt(j, m); im.setColorAt(j, e ? cE : rs[i] ? cR : cO); j++; if (e) exi.push(i); }
+  scene.add(im);
+  const bm = new THREE.InstancedMesh(box, beamMat, exi.length); exi.forEach((i, k) => { const x = bx[i] * BU, y = by[i] * BU; p.set(x, zAt(x, y) * EX, -y); s.set(3, 80, 3); m.compose(p, q, s); bm.setMatrixAt(k, m); }); bm.frustumCulled = false; scene.add(bm);
+}
+for (const L of S.lines) scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(L.map(([x, y]) => new THREE.Vector3(x, zAt(x, y) * EX + 25, -y))), new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: .55 })));
+// 칸: 지형에 입힌 부드러운 사각형. 색 = 그날까지의 누적 레이더 강우 단계
+const NC = S.cells.length, NS = 4, VPC = (NS + 1) * (NS + 1), cellGeo = new THREE.BufferGeometry();
+{ const pos = new Float32Array(NC * VPC * 3), col = new Float32Array(NC * VPC * 4), ix = [];
+  S.cells.forEach(([x, y], ci) => { for (let j = 0; j <= NS; j++) for (let i = 0; i <= NS; i++) { const vx = x - 250 + 500 * i / NS, vy = y - 250 + 500 * j / NS, k = ci * VPC + j * (NS + 1) + i; pos.set([vx, zAt(vx, vy) * EX + 18, -vy], k * 3); col[k * 4 + 3] = (i === 0 || j === 0 || i === NS || j === NS) ? .15 : .8; }
+    for (let j = 0; j < NS; j++) for (let i = 0; i < NS; i++) { const a = ci * VPC + j * (NS + 1) + i, b = a + 1, c = a + NS + 1, d = c + 1; ix.push(a, b, c, b, d, c); } });
+  cellGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); cellGeo.setAttribute('color', new THREE.BufferAttribute(col, 4)); cellGeo.setIndex(ix); }
+const cellMat = new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false, side: THREE.DoubleSide });
+scene.add(new THREE.Mesh(cellGeo, cellMat));
+const RAMP = [[0, 0x3fa34d], [100, 0x3fa34d], [130, 0xf2c230], [200, 0xf2c230], [235, 0xe8792b], [350, 0xe8792b], [385, 0xc62f2f], [1e9, 0xc62f2f]].map(([v, c]) => [v, new THREE.Color(c)]);
+const ramp = (v, out) => { for (let i = 1; i < RAMP.length; i++) if (v <= RAMP[i][0]) return out.copy(RAMP[i - 1][1]).lerp(RAMP[i][1], (v - RAMP[i - 1][0]) / (RAMP[i][0] - RAMP[i - 1][0])); return out; };
+// 구름·비
+const tex = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), g = x.createRadialGradient(64, 64, 4, 64, 64, 64);
+  g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.55, 'rgba(255,255,255,.55)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })();
+const CY = M.zmax * EX + 900;
+const clouds = S.cells.map(([x, y], k) => { const r = (k * 9301 + 49297) % 233280 / 233280, sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, color: 0x9aa4ae, transparent: true, opacity: 0, depthWrite: false, fog: false }));
+  sp.position.set(x + (r - .5) * 300, CY + r * 500, -y); sp.scale.set(1500, 900, 1); scene.add(sp); return sp; });
+const NR = Math.min(9000, S.cells.length * 8), rp = new Float32Array(NR * 6), ri = Array.from({ length: NR }, () => [Math.floor(Math.random() * S.cells.length), Math.random(), (Math.random() - .5) * 480, (Math.random() - .5) * 480, Math.random()]);
+const rg = new THREE.BufferGeometry(); rg.setAttribute('position', new THREE.BufferAttribute(rp, 3));
+const rain = new THREE.LineSegments(rg, new THREE.LineBasicMaterial({ color: 0xcfe0f0, transparent: true, opacity: .55 })); scene.add(rain);
+// 관측소
+const pil = S.st.map(s => { const m = new THREE.Mesh(new THREE.CylinderGeometry(110, 110, 1, 14), new THREE.MeshLambertMaterial({ color: 0x2BB3A3 })); m.position.set(s.x, zAt(s.x, s.y) * EX, -s.y); scene.add(m); return [m, s]; });
+// 산사태 기록: 표지 + 흙 흐름(경사 따라 내려가는 띠, 표현용)
+const brown = new THREE.MeshBasicMaterial({ color: 0x8a5a33, transparent: true, opacity: .9, depthWrite: false, side: THREE.DoubleSide });
+const slides = S.slides.map(s => {
+  const mk = new THREE.Mesh(new THREE.CylinderGeometry(140, 140, 1, 10), new THREE.MeshBasicMaterial({ color: 0xff4d3a, transparent: true, opacity: 0 })); mk.position.set(s.x, zAt(s.x, s.y) * EX, -s.y); scene.add(mk);
+  let fl = null;
+  if (s.path.length > 1) { const v = [], w = 90 + 30 * Math.min(4, s.n - 1);
+    for (let i = 0; i < s.path.length; i++) { const [x, y] = s.path[i], [x2, y2] = s.path[Math.min(i + 1, s.path.length - 1)], [x1, y1] = s.path[Math.max(i - 1, 0)];
+      let tx = x2 - x1, ty = y2 - y1; const L = Math.hypot(tx, ty) || 1; tx /= L; ty /= L; const ww = w * (1 + i / s.path.length);
+      for (const sg of [-1, 1]) { const px = x - ty * ww * sg, py = y + tx * ww * sg; v.push(px, zAt(px, py) * EX + 12, -py); } }
+    const g = new THREE.BufferGeometry(), ix = []; for (let i = 0; i < s.path.length - 1; i++) { const a = i * 2; ix.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+    g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); g.setIndex(ix); g.setDrawRange(0, 0); fl = new THREE.Mesh(g, brown); scene.add(fl); }
+  return { s, mk, fl, nseg: Math.max(0, s.path.length - 1) };
+});
+// 카메라·조작
+const ctl = new OrbitControls(cam, ren.domElement); ctl.enableDamping = true; ctl.maxPolarAngle = Math.PI * .47; ctl.minDistance = 250; ctl.maxDistance = 160000;
+const span = Math.max(W, H) * dx; cam.position.set(-span * .05, span * .62, span * .75); ctl.target.set(0, (M.zmin + M.zmax) / 2 * EX * .4, -span * .04); ctl.update();
+let auto = true; ctl.addEventListener('start', () => auto = false);
+// 시간
+let F = Math.max(0, E.days.indexOf(Qs.get('d'))), PLAY = !Qs.get('d') && !LIVE, last = performance.now();
+if (PLAY) F = 0;
+const dayBox = document.getElementById('days');
+dayBox.innerHTML = E.days.map((d, i) => `<button data-i="${i}">${mdw(d).replace(/\(.\)/, '')}</button>`).join(' ');
+dayBox.onclick = e => { const i = e.target.dataset.i; if (i != null) { F = +i; PLAY = false; } };
+const pb = document.getElementById('play'); pb.onclick = () => { if (!PLAY && F >= ND - 1) F = 0; PLAY = !PLAY; };
+const ease = t => t < 0 ? 0 : t > 1 ? 1 : t * t * (3 - 2 * t), lerp = (a, b, t) => a + (b - a) * t;
+const val = (arr, f) => { const i = Math.floor(f), j = Math.min(arr.length - 1, i + 1), w = f - i; return lerp(arr[i] ?? 0, arr[j] ?? 0, w); };
+const radar = S.cells.map((_, k) => E.days.map((__, j) => (QCC.v[j] && QCC.v[j][k]) || 0));
+const meanR = E.days.map((_, j) => radar.reduce((s, r) => s + r[j], 0) / Math.max(1, radar.length));
+const cR = new THREE.Color(0xC0392B), cO = new THREE.Color(0xE67E22), sky0 = new THREE.Color(0xb9c6d3), sky1 = new THREE.Color(0x56606c);
+const units = E.units.map((u, i) => [u, i]).filter(([u]) => u.sgg === C);
+const slFrom = S.slide_from_day;
+let lastDi = -1, lastF = -9, LOOP = true, slow = 0, LITE = false; const tc = new THREE.Color(), zh = document.getElementById('zh');
+function frame(now) {
+  const dt0 = (now - last) / 1000, dt = Math.min(.1, dt0); last = now; const tt = now / 1000;
+  // 느린 컴퓨터: 빗줄기 끄고 화질 낮춤
+  if (!LITE) { slow = dt0 > .12 ? slow + 1 : Math.max(0, slow - 1); if (slow > 20) { LITE = true; rain.visible = false; ren.setPixelRatio(1); } }
+  if (PLAY) { F += dt / 3; if (F >= ND - 1) { F = ND - 1; PLAY = false; } }
+  pb.textContent = PLAY ? '❚❚ 멈춤' : '▶ 재생';
+  const di = Math.round(F);
+  if (di !== lastDi) { lastDi = di; [...dayBox.children].forEach((b, i) => b.classList.toggle('on', i === di));
+    document.getElementById('dt').innerHTML = LIVE ? `${['오늘', '내일', '모레'][di]} · ${mdw(E.days[di])}<small>${di ? '예보' : LVNOTE}</small>` : `${mdw(E.days[di])}<small>그날 24시까지 내린 비</small>`;
+    const rk = units.filter(([, i]) => E.rank[di][i]).sort((a, b) => E.rank[di][a[1]] - E.rank[di][b[1]]).slice(0, 5);
+    document.getElementById('rkl').innerHTML = rk.length ? rk.map(([u, i]) => `<div class="r"><span class="n">${E.rank[di][i]}</span>${esc(u.name)}<span class="v">${Math.round(E.rain_max[di][i] || 0)} mm</span></div>`).join('') : '<div class="r" style="opacity:.8">비 적음</div>';
+    const on = di >= slFrom, sl = document.getElementById('sl'); sl.style.display = on && slides.length ? 'block' : 'none';
+    if (on) { const by = {}; if (E.slide_n) units.forEach(([, i]) => { if (E.slide_n[i]) by[i] = E.slide_n[i]; }); else S.slides.forEach(s => by[s.u] = (by[s.u] || 0) + s.n); const top = Object.entries(by).sort((a, b) => b[1] - a[1]).slice(0, 5);
+      document.getElementById('sll').innerHTML = top.map(([u, n]) => `<div class="r">${esc(E.units[u].name)}<b>${n}${S.slides.some(s => s.ri) ? '건' : '곳'}</b></div>`).join('');
+      document.getElementById('slm').textContent = (S.slide_dated ? `기록 기간 ${E.slide_event}` : '사건 기간 기록 (건별 발생일 없음 · 마지막 날에 표시)') + (S.slides.some(s => s.ri) ? ' · 표지는 기록이 많은 리 중심' : '') + (S.flow ? ' · 흙 흐름은 경사 방향 표현이며 예측이 아님' : ' · 표지만 표시'); }
+  }
+  if (Math.abs(F - lastF) > 1e-4) { lastF = F; const ca = cellGeo.attributes.color.array; for (let k = 0; k < NC; k++) { let c = BASE ? BASE[k] : 0; for (let j = 0; j < ND; j++) c += radar[k][j] * Math.max(0, Math.min(1, F - j + 1)); ramp(c, tc); for (let v = 0; v < VPC; v++) { const o = (k * VPC + v) * 4; ca[o] = tc.r; ca[o + 1] = tc.g; ca[o + 2] = tc.b; } } cellGeo.attributes.color.needsUpdate = true; }
+  { const d = cam.position.distanceTo(ctl.target), z = ease((9000 - d) / 6000); cellMat.opacity = lerp(1, .35, z); beamMat.opacity = .55 * z; zh.style.opacity = 1 - ease((14000 - d) / 4000); }
+  const I = radar.map(r => val(r, F)), storm = Math.min(1, val(meanR, F) / 120);
+  const sky = sky0.clone().lerp(sky1, storm); ren.setClearColor(sky); fog.color.copy(sky); sun.intensity = 1.6 - storm * .8;
+  clouds.forEach((sp, k) => sp.material.opacity = Math.min(.85, I[k] / 160));
+  if (rain.visible) for (let i = 0; i < NR; i++) { const [k, u, ox, oy, ph] = ri[i], c = S.cells[k];
+    if (u < Math.min(1, I[k] / 140)) { const y = lerp(CY - 200, zAt(c[0], c[1]) * EX, (ph + tt * 1.6) % 1), x = c[0] + ox, z = -(c[1] + oy); rp.set([x, y, z, x - 15, y - 380, z], i * 6); } else rp.fill(0, i * 6, i * 6 + 6), rp[i * 6 + 1] = rp[i * 6 + 4] = -1e6; }
+  rg.attributes.position.needsUpdate = true;
+  for (const [m, s] of pil) { let c = 0; for (let j = 0; j < ND; j++) c += (s.P[j] || 0) * Math.max(0, Math.min(1, F - j + 1)); const h = 40 + c * 3.5; m.scale.y = h; m.position.y = zAt(s.x, s.y) * EX + h / 2; }
+  const g = ease((F - slFrom) / .6);
+  for (const o of slides) { const h = 900 * g; o.mk.scale.y = Math.max(1, h); o.mk.position.y = zAt(o.s.x, o.s.y) * EX + h / 2; o.mk.material.opacity = .9 * g; if (o.fl) o.fl.geometry.setDrawRange(0, Math.round(o.nseg * g) * 6); }
+  if (auto) { const a = tt * .03, r = Math.hypot(cam.position.x - ctl.target.x, cam.position.z - ctl.target.z); cam.position.x = ctl.target.x + Math.sin(a) * r * .08 + (cam.position.x - ctl.target.x) * .999; }
+  ctl.update();
+  const cv = ren.domElement, w = cv.clientWidth, h = cv.clientHeight; if (cv.width !== Math.round(w * ren.getPixelRatio()) || cv.height !== Math.round(h * ren.getPixelRatio())) { ren.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+  ren.render(scene, cam); if (LOOP) requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+window.R3D = { zoom: () => { const c = S.cells.reduce((a, b) => b[3] > a[3] ? b : a); ctl.target.set(c[0], zAt(c[0], c[1]) * EX, -c[1]); cam.position.set(c[0] + 300, zAt(c[0], c[1]) * EX + 700, -c[1] + 1400); frame(performance.now()); }, setF: f => { F = f; PLAY = false; }, still: f => { LOOP = false; F = f; PLAY = false; auto = false; frame(performance.now()); }, ready: true };   // still: 화면 확인용(한 장만 그림)
+</script></body></html>
