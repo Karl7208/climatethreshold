@@ -181,7 +181,19 @@ const slides = S.slides.map(s => {
 });
 // 카메라·조작
 const ctl = new OrbitControls(cam, ren.domElement); ctl.enableDamping = true; ctl.maxPolarAngle = Math.PI * .47; ctl.minDistance = 250; ctl.maxDistance = 160000;
-const span = Math.max(W, H) * dx; cam.position.set(-span * .05, span * .62, span * .75); ctl.target.set(0, (M.zmin + M.zmax) / 2 * EX * .4, -span * .04); ctl.update();
+const span = Math.max(W, H) * dx;
+// 첫 화면: 지형 자료 전체(이웃 시군·여백 포함)가 아니라 이 시군 경계에 맞춰 화면을 채움. 세로 화면(휴대폰)은 양옆을 조금 잘라 더 가깝게
+function home() {
+  const P = S.lines.flat(); let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+  for (const [x, y] of (P.length ? P : S.cells)) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  if (!isFinite(x0)) { x0 = y0 = -span / 2; x1 = y1 = span / 2; }
+  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, wc = x1 - x0, dc = y1 - y0, el = 52 * Math.PI / 180;
+  const cv = ren.domElement, asp = Math.max(.3, (cv.clientWidth || innerWidth) / (cv.clientHeight || innerHeight)), vf = cam.fov * Math.PI / 360, hf = Math.atan(Math.tan(vf) * asp);
+  const k = asp < 1 ? .85 : .92, d = Math.max(wc / 2 / Math.tan(hf), dc * Math.sin(el) / 2 / Math.tan(vf) + dc * Math.cos(el) * .25) * k;
+  const tz = zAt(cx, cy) * EX * .6;
+  ctl.target.set(cx, tz, -cy); cam.position.set(cx - d * .06, tz + d * Math.sin(el), -cy + d * Math.cos(el)); ctl.update();
+}
+home();
 let auto = true; ctl.addEventListener('start', () => auto = false);
 // 시간
 let F = Math.max(0, E.days.indexOf(Qs.get('d'))), PLAY = !Qs.get('d') && !LIVE, last = performance.now();
