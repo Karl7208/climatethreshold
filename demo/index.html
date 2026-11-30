@@ -17,7 +17,7 @@ body{margin:0;background:#1d2733}
 #ft{right:16px;bottom:82px;font-size:12px;opacity:.85;text-align:right;line-height:1.55}
 #bar{position:absolute;left:0;right:0;bottom:0;background:rgba(15,25,40,.85);display:flex;gap:6px;align-items:center;padding:10px 14px;overflow-x:auto}
 #bar button{background:#2b3a4d;color:#fff;border:1px solid #3d5068;border-radius:6px;padding:7px 10px;font-size:13px;cursor:pointer;white-space:nowrap}
-#bar button.on{background:#C0392B;border-color:#C0392B}#bar .sp{flex:1}#bar a{color:#cfe0f0;font-size:13px;white-space:nowrap}
+#days{display:flex;gap:6px;flex-wrap:nowrap}#bar button.on{background:#C0392B;border-color:#C0392B}#bar .sp{flex:1}#bar a{color:#cfe0f0;font-size:13px;white-space:nowrap}
 #msg{left:50%;top:45%;transform:translate(-50%,-50%);font-size:16px}
 @media (max-width:760px){#rk,#sl,#lg,#ft,#zh{display:none!important}#tl .t{font-size:18px}#dt{font-size:24px;top:62px}}
 
@@ -187,9 +187,9 @@ function home() {
   const P = S.lines.flat(); let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
   for (const [x, y] of (P.length ? P : S.cells)) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
   if (!isFinite(x0)) { x0 = y0 = -span / 2; x1 = y1 = span / 2; }
-  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, wc = x1 - x0, dc = y1 - y0, el = 52 * Math.PI / 180;
+  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, wc = x1 - x0, dc = y1 - y0, el = 58 * Math.PI / 180;
   const cv = ren.domElement, asp = Math.max(.3, (cv.clientWidth || innerWidth) / (cv.clientHeight || innerHeight)), vf = cam.fov * Math.PI / 360, hf = Math.atan(Math.tan(vf) * asp);
-  const k = asp < 1 ? .85 : .92, d = Math.max(wc / 2 / Math.tan(hf), dc * Math.sin(el) / 2 / Math.tan(vf) + dc * Math.cos(el) * .25) * k;
+  const k = asp < 1 ? 1.0 : .92, d = Math.max(wc / 2 / Math.tan(hf), dc * Math.sin(el) / 2 / Math.tan(vf) + dc * Math.cos(el) * .25) * k;
   const tz = zAt(cx, cy) * EX * .6;
   ctl.target.set(cx, tz, -cy); cam.position.set(cx - d * .06, tz + d * Math.sin(el), -cy + d * Math.cos(el)); ctl.update();
 }
