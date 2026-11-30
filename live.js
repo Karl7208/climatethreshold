@@ -29,7 +29,7 @@
   }
 
   /* ── 기술 장부 ── */
-  /* 진행 중인 단계(우선심사·프리프린트·심사 중)는 홈페이지에 보이지 않음: 특허는 '출원'·'등록', 논문은 게재된 것만 */
+  /* 진행 중인 단계(우선심사·프리프린트·심사 중)는 홈페이지에 보이지 않음: 특허는 '출원'·'등록', 논문은 게재·프리프린트만 (심사 중은 숨김) */
   var PST = { filed: ['출원', 'Patent pending', ''], fast: ['출원', 'Patent pending', ''], granted: ['등록', 'Granted', 'ok'] };
   var PS = { pre: ['프리프린트', 'Preprint', 'pre'], rev: ['심사 중', 'Under review', ''], pub: ['게재', 'Published', 'pub'] };
 
@@ -54,7 +54,7 @@
     while (list.children.length > 1) list.removeChild(list.lastChild);
     var nPat = 0, nPub = 0, nRev = 0;
     rows.forEach(function (r) {
-      r = Object.assign({}, r, { papers: (r.papers || []).filter(function (x) { return x.status === 'pub'; }) });
+      r = Object.assign({}, r, { papers: (r.papers || []).filter(function (x) { return x.status === 'pub' || x.status === 'pre'; }) });
       if (!r.patent_status && !r.papers.length) return;          // 특허도 게재 논문도 없는 줄은 숨김
       var li = document.createElement('li');
       var t = '<div class="t"><b>' + sp(r.tech_ko, r.tech_en) + '</b>' + (r.desc_ko ? '<span>' + sp(r.desc_ko, r.desc_en) + '</span>' : '') + '</div>';
@@ -88,7 +88,7 @@
     var sum = document.getElementById('ledgerSum');
     if (sum) sum.innerHTML =
       '<span><b>' + nPat + '</b>' + sp('특허', 'patents') + '</span>' +
-      (nPub ? '<span><b>' + nPub + '</b>' + sp('게재 논문', 'published papers') + '</span>' : '');
+      (nPub ? '<span><b>' + nPub + '</b>' + sp('공개 논문·프리프린트', 'published or preprint') + '</span>' : '');
   };
 
   /* ── 앱·서비스 카드 ── */
