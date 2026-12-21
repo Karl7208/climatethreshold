@@ -25,6 +25,7 @@ body{font-family:system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',s
 #hdr{position:fixed;left:0;right:0;top:0;z-index:20}
 .dh{display:flex;align-items:center;gap:12px;background:#0f1b2a;color:#fff;padding:12px 16px;font-size:14px}
 .dh a{color:#fff;text-decoration:none}.dl{font-weight:700}.dt{opacity:.75;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lg2{display:flex;border:1px solid #3d5068;border-radius:999px;overflow:hidden;flex:none}.lg2 button{font:inherit;font-size:12px;background:none;border:0;color:#cfe0f0;padding:4px 10px;cursor:pointer}.lg2 button.on{background:#cfe0f0;color:#0f1b2a}
 .dc{background:#C0392B;border-radius:6px;padding:6px 12px;font-weight:600;white-space:nowrap}
 #bar{flex-wrap:nowrap}#days{display:flex;gap:6px;flex-wrap:nowrap}
 #note{left:16px;right:16px;bottom:70px;font-size:12px;opacity:.85;line-height:1.5}
@@ -33,23 +34,33 @@ body{font-family:system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',s
 </style></head><body class="loading">
 <div id="hdr"></div>
 <div id="wrap"><canvas id="c"></canvas>
-<div class="r3" id="tl"><div class="k">과거 자료를 이용한 재현 · 3D</div><div class="t" id="ttl"></div></div>
+<div class="r3" id="tl"><div class="k" data-en="Replay of past data · 3D">과거 자료를 이용한 재현 · 3D</div><div class="t" id="ttl"></div></div>
 <div class="r3" id="dt"></div>
-<div class="r3 pn" id="rk"><h3>그날까지 내린 비로 본 점검 순서</h3><div id="rkl"></div></div>
-<div class="r3 pn" id="sl"><h3>실제 산사태 기록</h3><div id="sll"></div><div class="m" id="slm"></div></div>
-<div class="r3 pn" id="lg"><div>누적 강우(레이더) <i style="background:#3fa34d;margin-left:6px"></i>100 mm 미만 <i style="background:#f2c230;margin-left:6px"></i>100–200 <i style="background:#e8792b;margin-left:6px"></i>200–350 <i style="background:#c62f2f;margin-left:6px"></i>350 이상</div><div><i style="background:#fff1c4"></i>빛기둥: 산 가까운 집이 있는 칸의 주거 건물 (확대하면 표시) · <i style="background:#2BB3A3;margin-left:4px"></i>산악기상 관측소 (누적 강수)</div></div>
-<div class="r3" id="ft">구름·빗줄기: 그날 레이더 강우 · 칸: 산 가까운 집이 있는 500 m 칸<br>지형 90 m · 건물: 국토부 GIS건물통합정보<br>과거 자료 재현이며 예보가 아님 · 특허 출원 중</div>
-<div class="r3" id="msg">불러오는 중…</div>
-<div class="r3" id="note">과거 자료 재현이며 예보가 아님 · 두 손가락으로 확대하면 집이 보입니다</div>
-<div class="r3 pn" id="zh" style="left:50%;transform:translateX(-50%);bottom:74px;font-size:13px">마우스 휠(두 손가락)로 확대하면 집이 보입니다</div>
-<div id="bar"><button id="play">▶ 재생</button><span id="days"></span><span class="sp"></span><a id="back" href="/">← 연구소 홈페이지</a></div>
+<div class="r3 pn" id="rk"><h3 data-en="Inspection order by rain up to that day">그날까지 내린 비로 본 점검 순서</h3><div id="rkl"></div></div>
+<div class="r3 pn" id="sl"><h3 data-en="Recorded landslides">실제 산사태 기록</h3><div id="sll"></div><div class="m" id="slm"></div></div>
+<div class="r3 pn" id="lg"><div data-en='Cumulative rain (radar) <i style="background:#3fa34d;margin-left:6px"></i>under 100 mm <i style="background:#f2c230;margin-left:6px"></i>100–200 <i style="background:#e8792b;margin-left:6px"></i>200–350 <i style="background:#c62f2f;margin-left:6px"></i>350 and over'>누적 강우(레이더) <i style="background:#3fa34d;margin-left:6px"></i>100 mm 미만 <i style="background:#f2c230;margin-left:6px"></i>100–200 <i style="background:#e8792b;margin-left:6px"></i>200–350 <i style="background:#c62f2f;margin-left:6px"></i>350 이상</div><div data-en='<i style="background:#fff1c4"></i>Light beams: homes near the forest (zoom in to see)<br><i style="background:#2BB3A3"></i>Mountain weather station (cumulative rain)'><i style="background:#fff1c4"></i>빛기둥: 산 가까운 집이 있는 칸의 주거 건물 (확대하면 표시) · <i style="background:#2BB3A3;margin-left:4px"></i>산악기상 관측소 (누적 강수)</div></div>
+<div class="r3" id="ft" data-en="Clouds and rain streaks: radar rainfall on that day · Cells: 500 m cells with homes near the forest<br>Terrain 90 m · Buildings: MOLIT GIS integrated building data<br>A replay of past data, not a forecast · Patent pending">구름·빗줄기: 그날 레이더 강우 · 칸: 산 가까운 집이 있는 500 m 칸<br>지형 90 m · 건물: 국토부 GIS건물통합정보<br>과거 자료 재현이며 예보가 아님 · 특허 출원 중</div>
+<div class="r3" id="msg" data-en="Loading…">불러오는 중…</div>
+<div class="r3" id="note" data-en="A replay of past data, not a forecast · Pinch to zoom in and see the homes">과거 자료 재현이며 예보가 아님 · 두 손가락으로 확대하면 집이 보입니다</div>
+<div class="r3 pn" id="zh" style="left:50%;transform:translateX(-50%);bottom:74px;font-size:13px" data-en="Zoom in with the mouse wheel (or two fingers) to see the homes">마우스 휠(두 손가락)로 확대하면 집이 보입니다</div>
+<div id="bar"><button id="play" data-en="▶ Play">▶ 재생</button><span id="days"></span><span class="sp"></span><a id="back" href="/" data-en="← Lab homepage">← 연구소 홈페이지</a></div>
 </div>
 <script>
 /* 공개 시연판: 로그인·데이터베이스 없음 */
+/* 언어: ?lang=ko|en > 홈페이지에서 고른 언어(ctl-lang) > 브라우저 언어. 홈페이지와 같은 규칙 */
+const LANG = (() => { const q = (location.search.match(/[?&]lang=(ko|en)/) || [])[1]; let s = null; try { s = localStorage.getItem('ctl-lang'); } catch (e) {} return q || s || ((navigator.language || 'ko').toLowerCase().startsWith('ko') ? 'ko' : 'en'); })();
+const EN = LANG === 'en', T = (ko, en) => EN ? en : ko;
+function setLang(l) { try { localStorage.setItem('ctl-lang', l); } catch (e) {} const u = new URL(location.href); u.searchParams.set('lang', l); location.replace(u.href); }
+if (EN) { document.documentElement.lang = 'en'; document.title = 'Forest disaster digital twin demo — Climate Threshold Lab';
+  document.querySelector('meta[name=description]').content = 'A public demo that replays the July 2023 Goesan heavy rain on 3D terrain and buildings.';
+  document.querySelectorAll('[data-en]').forEach(e => e.innerHTML = e.dataset.en); }
+/* 괴산군 읍면 영문 표기 (국어의 로마자 표기법) */
+const ROMA = { '괴산군': 'Goesan County', '괴산읍': 'Goesan-eup', '감물면': 'Gammul-myeon', '장연면': 'Jangyeon-myeon', '연풍면': 'Yeonpung-myeon', '칠성면': 'Chilseong-myeon', '문광면': 'Mungwang-myeon', '청천면': 'Cheongcheon-myeon', '청안면': 'Cheongan-myeon', '사리면': 'Sari-myeon', '소수면': 'Sosu-myeon', '불정면': 'Buljeong-myeon', '2023년 7월 호우': 'July 2023 heavy rain' };
+const NM = s => EN ? (ROMA[s] || s) : s;
 const SB = null;
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 async function gate() { return true; }
-function header() { return '<div class="dh"><a href="/" class="dl">Climate Threshold Lab</a><span class="dt">산림재난 디지털 트윈 · 공개 시연</span><a href="/#consult" class="dc">시연 신청</a></div>'; }
+function header() { return `<div class="dh"><a href="/" class="dl">Climate Threshold Lab</a><span class="dt">${T('산림재난 디지털 트윈 · 공개 시연', 'Forest disaster digital twin · Public demo')}</span><span class="lg2"><button data-l="ko"${EN ? '' : ' class="on"'}>KO</button><button data-l="en"${EN ? ' class="on"' : ''}>EN</button></span><a href="/#consult" class="dc">${T('시연 신청', 'Request a demo')}</a></div>`; }
 </script>
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js"}}</script>
 <script type="module">
@@ -60,6 +71,7 @@ document.getElementById('back').href = '/'; void (LIVE ? `sgg.html?c=${C}` : `sg
 if (!(await gate())) throw 0;
 document.getElementById('hdr').innerHTML = header({ src: LIVE ? '<span>오늘·3일 예보 · 3D</span>' : '<span>과거 재현 · 3D</span>' });
 document.body.className = '';
+document.querySelectorAll('.lg2 button').forEach(b => b.onclick = () => { if (b.dataset.l !== LANG) setLang(b.dataset.l); });
 document.documentElement.style.setProperty('--hdr', document.getElementById('hdr').offsetHeight + 'px');
 const msg = document.getElementById('msg');
 const J = u => fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.json(); }), Bn = u => fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.arrayBuffer(); });
@@ -70,7 +82,7 @@ try {
     E = { units: B.units, days: [] }; S = { name: B.name, cells: B.cells, lines: B.lines, st: [], slides: [], flow: false }; QCC = { v: [] }; }
   else [E, S, M, dem, bb, QCC] = await Promise.all([J('data/event.json'), J('data/scene.json'), ...geo, J('data/qc.json')]);
 }
-catch (e) { msg.textContent = LIVE ? '이 시군은 3D 자료 준비 중입니다' : '이 시군은 3D 재현 자료가 없습니다'; throw e; }
+catch (e) { msg.textContent = LIVE ? '이 시군은 3D 자료 준비 중입니다' : T('이 시군은 3D 재현 자료가 없습니다', 'No 3D replay data for this county'); throw e; }
 // 오늘·3일 예보: 지형·건물·칸은 그대로 쓰고, 강우만 실시간 읍면 자료(관측 + 기상청 예보)로 바꿈
 let BASE = null, LVNOTE = '';
 if (LIVE) {
@@ -105,12 +117,14 @@ if (M.W * M.H > DEMCAP) { const k = Math.ceil(Math.sqrt(M.W * M.H / DEMCAP)), W2
   dem = d2; M = { ...M, W: W2, H: H2, dx: M.dx * k }; }
 msg.style.display = 'none';
 const ND = E.days.length, EX = 1.6, W = M.W, H = M.H, dx = M.dx, X0 = -W * dx / 2, Y1 = H * dx / 2;
-const DOW = '일월화수목금토', mdw = s => { const d = new Date(s + 'T00:00:00'); return `${d.getMonth() + 1}월 ${d.getDate()}일(${DOW[d.getDay()]})`; };
-document.getElementById('ttl').textContent = `${E.event} · ${S.name}`;
+const DOW = '일월화수목금토', MON = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '), DOWE = 'Sun Mon Tue Wed Thu Fri Sat'.split(' ');
+const mdw = s => { const d = new Date(s + 'T00:00:00'); return EN ? `${DOWE[d.getDay()]}, ${MON[d.getMonth()]} ${d.getDate()}` : `${d.getMonth() + 1}월 ${d.getDate()}일(${DOW[d.getDay()]})`; };
+const mdShort = s => { const d = new Date(s + 'T00:00:00'); return EN ? `${MON[d.getMonth()]} ${d.getDate()}` : `${d.getMonth() + 1}월 ${d.getDate()}일`; };
+document.getElementById('ttl').textContent = `${NM(E.event)} · ${NM(S.name)}`;
 const zAt = (x, y) => { const c = Math.min(W - 1, Math.max(0, Math.floor((x - X0) / dx))), r = Math.min(H - 1, Math.max(0, Math.floor((Y1 - y) / dx))); return dem[r * W + c]; };
 // 장면
-document.getElementById('c').addEventListener('webglcontextlost', () => { msg.style.display = ''; msg.textContent = '3D 화면을 그리지 못했습니다 (기기 그래픽 메모리 부족). 다른 앱을 닫고 다시 열어 주세요.'; });
-addEventListener('error', e => { msg.style.display = ''; msg.textContent = '3D 화면 오류: ' + (e.message || ''); });
+document.getElementById('c').addEventListener('webglcontextlost', () => { msg.style.display = ''; msg.textContent = T('3D 화면을 그리지 못했습니다 (기기 그래픽 메모리 부족). 다른 앱을 닫고 다시 열어 주세요.', 'Could not draw the 3D view (not enough graphics memory). Close other apps and open this page again.'); });
+addEventListener('error', e => { msg.style.display = ''; msg.textContent = T('3D 화면 오류: ', '3D view error: ') + (e.message || ''); });
 const ren = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: !MOB });
 ren.setPixelRatio(Math.min(MOB ? 1.5 : 2, devicePixelRatio));
 const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(40, 1, 50, 500000);
@@ -199,7 +213,7 @@ let auto = true; ctl.addEventListener('start', () => auto = false);
 let F = Math.max(0, E.days.indexOf(Qs.get('d'))), PLAY = !Qs.get('d') && !LIVE, last = performance.now();
 if (PLAY) F = 0;
 const dayBox = document.getElementById('days');
-dayBox.innerHTML = E.days.map((d, i) => `<button data-i="${i}">${mdw(d).replace(/\(.\)/, '')}</button>`).join(' ');
+dayBox.innerHTML = E.days.map((d, i) => `<button data-i="${i}">${mdShort(d)}</button>`).join(' ');
 dayBox.onclick = e => { const i = e.target.dataset.i; if (i != null) { F = +i; PLAY = false; } };
 const pb = document.getElementById('play'); pb.onclick = () => { if (!PLAY && F >= ND - 1) F = 0; PLAY = !PLAY; };
 const ease = t => t < 0 ? 0 : t > 1 ? 1 : t * t * (3 - 2 * t), lerp = (a, b, t) => a + (b - a) * t;
@@ -215,16 +229,17 @@ function frame(now) {
   // 느린 컴퓨터: 빗줄기 끄고 화질 낮춤
   if (!LITE) { slow = dt0 > .12 ? slow + 1 : Math.max(0, slow - 1); if (slow > 20) { LITE = true; rain.visible = false; ren.setPixelRatio(1); } }
   if (PLAY) { F += dt / 3; if (F >= ND - 1) { F = ND - 1; PLAY = false; } }
-  pb.textContent = PLAY ? '❚❚ 멈춤' : '▶ 재생';
+  pb.textContent = PLAY ? T('❚❚ 멈춤', '❚❚ Pause') : T('▶ 재생', '▶ Play');
   const di = Math.round(F);
   if (di !== lastDi) { lastDi = di; [...dayBox.children].forEach((b, i) => b.classList.toggle('on', i === di));
-    document.getElementById('dt').innerHTML = LIVE ? `${['오늘', '내일', '모레'][di]} · ${mdw(E.days[di])}<small>${di ? '예보' : LVNOTE}</small>` : `${mdw(E.days[di])}<small>그날 24시까지 내린 비</small>`;
+    document.getElementById('dt').innerHTML = LIVE ? `${['오늘', '내일', '모레'][di]} · ${mdw(E.days[di])}<small>${di ? '예보' : LVNOTE}</small>` : `${mdw(E.days[di])}<small>${T('그날 24시까지 내린 비', 'rain through midnight')}</small>`;
     const rk = units.filter(([, i]) => E.rank[di][i]).sort((a, b) => E.rank[di][a[1]] - E.rank[di][b[1]]).slice(0, 5);
-    document.getElementById('rkl').innerHTML = rk.length ? rk.map(([u, i]) => `<div class="r"><span class="n">${E.rank[di][i]}</span>${esc(u.name)}<span class="v">${Math.round(E.rain_max[di][i] || 0)} mm</span></div>`).join('') : '<div class="r" style="opacity:.8">비 적음</div>';
+    document.getElementById('rkl').innerHTML = rk.length ? rk.map(([u, i]) => `<div class="r"><span class="n">${E.rank[di][i]}</span>${esc(NM(u.name))}<span class="v">${Math.round(E.rain_max[di][i] || 0)} mm</span></div>`).join('') : `<div class="r" style="opacity:.8">${T('비 적음', 'Little rain')}</div>`;
     const on = di >= slFrom, sl = document.getElementById('sl'); sl.style.display = on && slides.length ? 'block' : 'none';
     if (on) { const by = {}; if (E.slide_n) units.forEach(([, i]) => { if (E.slide_n[i]) by[i] = E.slide_n[i]; }); else S.slides.forEach(s => by[s.u] = (by[s.u] || 0) + s.n); const top = Object.entries(by).sort((a, b) => b[1] - a[1]).slice(0, 5);
-      document.getElementById('sll').innerHTML = top.map(([u, n]) => `<div class="r">${esc(E.units[u].name)}<b>${n}${S.slides.some(s => s.ri) ? '건' : '곳'}</b></div>`).join('');
-      document.getElementById('slm').textContent = (S.slide_dated ? `기록 기간 ${E.slide_event}` : '사건 기간 기록 (건별 발생일 없음 · 마지막 날에 표시)') + (S.slides.some(s => s.ri) ? ' · 표지는 기록이 많은 리 중심' : '') + (S.flow ? ' · 흙 흐름은 경사 방향 표현이며 예측이 아님' : ' · 표지만 표시'); }
+      document.getElementById('sll').innerHTML = top.map(([u, n]) => `<div class="r">${esc(NM(E.units[u].name))}<b>${n}${EN ? (n === 1 ? ' site' : ' sites') : S.slides.some(s => s.ri) ? '건' : '곳'}</b></div>`).join('');
+      document.getElementById('slm').textContent = EN ? (S.slide_dated ? `Record period ${E.slide_event}` : 'Records for the event period (no date per site · shown on the last day)') + (S.slides.some(s => s.ri) ? ' · markers at the village with most records' : '') + (S.flow ? ' · debris flow follows the slope for illustration, not a prediction' : ' · markers only')
+        : (S.slide_dated ? `기록 기간 ${E.slide_event}` : '사건 기간 기록 (건별 발생일 없음 · 마지막 날에 표시)') + (S.slides.some(s => s.ri) ? ' · 표지는 기록이 많은 리 중심' : '') + (S.flow ? ' · 흙 흐름은 경사 방향 표현이며 예측이 아님' : ' · 표지만 표시'); }
   }
   if (Math.abs(F - lastF) > 1e-4) { lastF = F; const ca = cellGeo.attributes.color.array; for (let k = 0; k < NC; k++) { let c = BASE ? BASE[k] : 0; for (let j = 0; j < ND; j++) c += radar[k][j] * Math.max(0, Math.min(1, F - j + 1)); ramp(c, tc); for (let v = 0; v < VPC; v++) { const o = (k * VPC + v) * 4; ca[o] = tc.r; ca[o + 1] = tc.g; ca[o + 2] = tc.b; } } cellGeo.attributes.color.needsUpdate = true; }
   { const d = cam.position.distanceTo(ctl.target), z = ease((9000 - d) / 6000); cellMat.opacity = lerp(1, .35, z); beamMat.opacity = .55 * z; zh.style.opacity = 1 - ease((14000 - d) / 4000); }
